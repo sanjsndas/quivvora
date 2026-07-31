@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quivora · About · Pizza Bloom</title>
+  <!-- premium typography: inter + crimson pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fbf7f0;
+      color: #1f1b16;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ----- brand identity: quivora · pizza bloom ----- */
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.8rem;
+      color: #1f1b16;
+      background: #e8ddd0;
+      padding: 0.1rem 1rem 0.1rem 0.6rem;
+      border-radius: 40px 8px 40px 8px;
+      transform: rotate(-0.5deg);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.02);
+    }
+    .brand-tag {
+      font-weight: 300;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #6e5d4b;
+      border-left: 2px solid #c6b3a0;
+      padding-left: 0.8rem;
+    }
+    .logo-glyph {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle at 30% 30%, #d9b382, #a77b55);
+      border-radius: 60% 40% 60% 40%;
+      margin-right: 0.25rem;
+      transform: rotate(10deg);
+    }
+
+    /* ----- navigation (floating 'pizza compass') ----- */
+    .nav-compass {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0 0.6rem;
+      border-bottom: 1px solid rgba(200, 180, 160, 0.25);
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-weight: 400;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2f271f;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.25rem;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #b3927a;
+      color: #000;
+    }
+    .nav-cta {
+      background: #1f1b16;
+      color: #fbf7f0 !important;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      border-bottom: none !important;
+    }
+
+    /* ----- about page unique layout: "manifesto + team" ----- */
+    .about-manifesto {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid #e2d6c8;
+    }
+    .about-text {
+      align-self: center;
+    }
+    .about-text h1 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 400;
+      font-size: 2.8rem;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .about-text h1 i {
+      font-weight: 600;
+      background: linear-gradient(145deg, #b3927a, #6e5d4b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-text .lead {
+      font-size: 1.1rem;
+      color: #3f352b;
+      margin: 1.2rem 0 1.8rem;
+      max-width: 480px;
+      font-weight: 300;
+      border-left: 4px solid #d9b382;
+      padding-left: 1.2rem;
+    }
+    .about-visual {
+      background: #d9cdbe;
+      border-radius: 120px 40px 120px 40px;
+      min-height: 200px;
+      background-image: radial-gradient(circle at 30% 40%, #eedbc8, #b3927a);
+      box-shadow: 12px 12px 0 #e8ddd0;
+      transform: rotate(1deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3f352b;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    /* team grid (unique: "pizza bloom fellows") */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      padding: 3rem 0 2rem;
+    }
+    .team-card {
+      background: #f3ede6;
+      border-radius: 60px 20px 60px 20px;
+      padding: 2rem 1.5rem;
+      border: 1px solid #e2d6c8;
+      transition: all 0.2s;
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.02);
+    }
+    .team-card:nth-child(2) {
+      background: #f7f0e8;
+      border-radius: 20px 60px 20px 60px;
+      box-shadow: -6px 6px 0 #ece2d6;
+    }
+    .team-card:nth-child(3) {
+      background: #efe7dd;
+      border-radius: 40px 20px 40px 20px;
+      box-shadow: 6px -6px 0 #e0d2c2;
+    }
+    .team-card .avatar {
+      font-size: 2.4rem;
+      background: #d9cdbe;
+      width: 60px;
+      height: 60px;
+      border-radius: 60% 40% 60% 40%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+      transform: rotate(5deg);
+    }
+    .team-card h3 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      border-bottom: 3px solid #d9b382;
+      display: inline-block;
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .team-card .role {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #7a6856;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .team-card p {
+      color: #3f352b;
+      font-weight: 300;
+      font-size: 0.9rem;
+    }
+
+    /* about timeline / values (instead of generic) */
+    .value-strip {
+      background: #ece2d6;
+      padding: 2.5rem 2.8rem;
+      border-radius: 120px 20px 120px 20px;
+      margin: 1.5rem 0 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .value-item {
+      font-family: 'Crimson Pro', serif;
+    }
+    .value-item h4 {
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+    }
+    .value-item p {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: #2f271f;
+    }
+
+    /* footer (inverted compass) */
+    .footer-compass {
+      margin-top: 2.5rem;
+      padding: 2.5rem 0 1.5rem;
+      border-top: 2px solid #d9cdbe;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      background: #f3ede6;
+      border-radius: 80px 20px 80px 20px;
+      padding: 2.5rem;
+    }
+    .footer-compass .brand {
+      margin-bottom: 1rem;
+    }
+    .footer-compass p {
+      font-size: 0.8rem;
+      color: #3f352b;
+      max-width: 200px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: #2f271f;
+      border-bottom: 1px dotted transparent;
+    }
+    .footer-links a:hover {
+      border-bottom-color: #b3927a;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .about-manifesto, .value-strip, .footer-compass {
+        grid-template-columns: 1fr;
+      }
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+      .container {
+        padding: 0 0.2rem;
+      }
+      body {
+        padding: 0 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (pizza compass) -->
+  <nav class="nav-compass">
+    <div class="brand">
+      <span class="brand-name"><span class="logo-glyph"></span>Quivora</span>
+      <span class="brand-tag">Pizza Bloom</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" style="border-bottom-color:#b3927a;">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="disclamier.html">DISCLAMIER</a>
+    </div>
+  </nav>
+
+  <!-- about: manifesto + visual -->
+  <section class="about-manifesto">
+    <div class="about-text">
+      <h1>We <i>cultivate</i> the pizza mind</h1>
+      <p class="lead">Quivora is a knowledge garden for the pizza renaissance — where dough, fire, and culture ferment into something deeper.</p>
+      <span style="background:#e8ddd0; padding:0.2rem 1.2rem; border-radius:40px; font-size:0.75rem;">est. 2024 · slow food, fast ideas</span>
+    </div>
+    <div class="about-visual">
+      <span>🍕<br>“Bloom”</span>
+    </div>
+  </section>
+
+  <!-- team: pizza bloom fellows -->
+  <section style="padding-top: 1rem;">
+    <h2 style="font-family:'Crimson Pro',serif; font-weight:400; font-size:2rem; letter-spacing:-0.02em; border-bottom:3px solid #d9b382; display:inline-block; padding-bottom:0.2rem;">→ the fellows</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar">🫓</div>
+        <h3>Leo Crust</h3>
+        <span class="role">dough philosopher</span>
+        <p>Author of "The Fermentation Arc". Leo spent 10 years studying wild yeasts in Naples and Brooklyn.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar">🔥</div>
+        <h3>Maya Stone</h3>
+        <span class="role">oven alchemist</span>
+        <p>Maya designs wood-fired ovens and teaches heat management. She believes every pizza tells a story.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar">🌾</div>
+        <h3>Ellis Bloom</h3>
+        <span class="role">grain advocate</span>
+        <p>Ellis works with small mills to revive ancient grains. Her mission: sustainable, flavorful crust.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- values / pillar strip (instead of generic about) -->
+  <section class="value-strip">
+    <div class="value-item">
+      <h4>01. craft</h4>
+      <p>We geek out on hydration, autolyse, and oven spring. Every detail matters.</p>
+    </div>
+    <div class="value-item">
+      <h4>02. culture</h4>
+      <p>Pizza is a mirror of society — we explore its history, ethics, and global dialects.</p>
+    </div>
+    <div class="value-item">
+      <h4>03. community</h4>
+      <p>We believe in shared knowledge. Our kitchen is open, our table is long.</p>
+    </div>
+  </section>
+
+  <!-- mini longform: about the atlas (unique content) -->
+  <article style="background:#fcf9f5; padding:2rem 2.8rem; border-radius:60px 10px 60px 10px; margin:1rem 0 2.5rem; box-shadow:0 0 0 1px #e2d6c8;">
+    <h2 style="font-family:'Crimson Pro',serif; font-size:1.8rem; font-weight:600;">The Quivora Atlas</h2>
+    <p style="font-weight:300; margin:0.5rem 0 1rem;">This is not a blog. It's a living archive of pizza knowledge — from the chemistry of fermentation to the poetry of the peel.</p>
+    <p style="font-weight:300;">We publish long-form essays, visual guides, and interviews with makers. Our name, <i>Quivora</i>, is a blend of "quiver" (the vibration of a perfect crust) and "ora" (the hour of baking). We're here to document the pizza bloom, one slice at a time.</p>
+    <div style="background:#e8ddd0; border-radius:40px 10px; padding:1.2rem; margin-top:1.5rem;">
+      <p style="font-weight:400; margin:0;">📬 <strong>Join the bloom:</strong> Subscribe to our quarterly newsletter — no spam, just dough wisdom.</p>
+    </div>
+  </article>
+
+  <!-- footer (inverted compass) -->
+  <footer class="footer-compass">
+    <div>
+      <div class="brand">
+        <span class="brand-name"><span class="logo-glyph"></span>Quivora</span>
+        <span class="brand-tag">Pizza Bloom</span>
+      </div>
+      <p>An authority blog for the pizza renaissance — recipes, science, and culture.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Authors</a>
+      <a href="#">Editorial Policy</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-links">
+      <a href="#">Archive</a>
+      <a href="#">Resources</a>
+      <a href="#">FAQ</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+      <a href="#">Disclaimer</a>
+    </div>
+  </footer>
+  <div style="text-align:center; font-size:0.65rem; color:#6e5d4b; padding:1rem 0 0.5rem;">© 2026 Quivora · Pizza Bloom · handcrafted with flour &amp; code</div>
+
+</div>
+</body>
+</html>
